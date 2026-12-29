@@ -270,5 +270,3 @@ class ConfigStore
         return $clean;
     }
 }
-PY
-echo done

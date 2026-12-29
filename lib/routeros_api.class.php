@@ -294,6 +294,9 @@ class RouterosAPI
      */
     public function read($parse = true)
     {
+        if (!is_resource($this->socket)) {
+            return array();
+        }
         $RESPONSE     = array();
         $receiveddone = false;
         while (true) {
@@ -381,6 +384,9 @@ class RouterosAPI
      */
     public function write($command, $param2 = true)
     {
+        if (!is_resource($this->socket)) {
+            return false;
+        }
         if ($command) {
             $data = explode("\n", $command);
             foreach ($data as $com) {

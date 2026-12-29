@@ -38,7 +38,9 @@ if (!isset($_SESSION["mikhmon"])) {
   $_SESSION["connect"] = "";
 
 // time zone
-  date_default_timezone_set($_SESSION['timezone']);
+  if (!empty($_SESSION['timezone'])) {
+    date_default_timezone_set($_SESSION['timezone']);
+  }
 
 // lang
   include('./include/lang.php');
