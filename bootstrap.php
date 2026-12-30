@@ -29,7 +29,8 @@ error_reporting(E_ALL);
 
 set_error_handler(static function (int $severity, string $message, string $file, int $line): bool {
     if (!(error_reporting() & $severity)) {
-        return false;
+        // Suppressed with @; do not log noise.
+        return true;
     }
     error_log(sprintf('[%s] %s in %s:%d', date('c'), $message, $file, $line));
     return true;

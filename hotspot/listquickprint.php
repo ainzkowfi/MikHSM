@@ -160,7 +160,7 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
 	<div class="card-body">
 <form autocomplete="off" method="post" action="">
 <?= csrf_field(); ?>
-	<div>
+	<div class="action-bar form-actions-top">
 <?php if(isset($qpid)){echo "
 		<a class='btn bg-warning' href='./?hotspot=list-quick-print&session=".$session."'> <i class='fa fa-close'></i> ".$_cancel."</a>";
 }else{
@@ -326,7 +326,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
   $getprice = explode("_",$quickprintsource[12])[0];
   $getsprice = explode("_",$quickprintsource[12])[1];
   $userlock = $quickprintsource[13];
-  if ($currency == in_array($currency, $cekindo['indo'])) {
+  if (in_array($currency, $cekindo['indo'])) {
     $price = $currency . " " . number_format($getprice, 0, ",", ".");
     $sprice = $currency . " " . number_format($getsprice, 0, ",", ".");
 } else {

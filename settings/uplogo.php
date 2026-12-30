@@ -20,28 +20,30 @@ if (!isset($_SESSION["mikhmon"])) {
   header("Location:../admin.php?id=login");
 } else {
 
-  if (isset($_POST["submit"])) {
+  $galat = '';
+  if (isset($_POST["submit"]) && isset($_FILES["UploadLogo"])) {
     if (!csrf_verify($_POST['_csrf'] ?? null)) {
       die('Invalid CSRF token.');
     }
     $logo_dir = "./img/";
-    $logo_file = $logo_dir . basename($_FILES["UploadLogo"]["name"]);
+    $uploadName = (string) ($_FILES["UploadLogo"]["name"] ?? '');
+    $logo_file = $logo_dir . basename($uploadName);
     $uploadOk = 1;
     $imageFileType = strtolower(pathinfo($logo_file, PATHINFO_EXTENSION));
 
 // Check if image file is a actual image or fake image
 
-    $check = getimagesize($_FILES["UploadLogo"]["tmp_name"]);
+    $check = is_uploaded_file($_FILES["UploadLogo"]["tmp_name"] ?? '') ? getimagesize($_FILES["UploadLogo"]["tmp_name"]) : false;
     if ($check !== false) {
-      if ($currency == in_array($currency, $cekindo['indo'])) {
-        $galat = '<div class="box bg-danger"></i> Alert!<br> File name is : ' . basename($_FILES["UploadLogo"]["name"]) . '. </div>';
+      if (in_array($currency, $cekindo['indo'])) {
+        $galat = '<div class="box bg-danger"></i> Alert!<br> File name is : ' . e(basename((string) ($_FILES["UploadLogo"]["name"] ?? ''))) . '. </div>';
       } else {
-        $galat = '<div class="box bg-danger"></i> Alert!<br> File name is : ' . basename($_FILES["UploadLogo"]["name"]) . '. </div>';
+        $galat = '<div class="box bg-danger"></i> Alert!<br> File name is : ' . e(basename((string) ($_FILES["UploadLogo"]["name"] ?? ''))) . '. </div>';
       }
       $uploadOk = 1;
     } else {
-      if ($currency == in_array($currency, $cekindo['indo'])) {
-        $galat = '<div class="box bg-danger"></i> Alert!<br>  File bukan gambar. </div>';
+      if (in_array($currency, $cekindo['indo'])) {
+        $galat = '<div class="box bg-danger"></i> Alert!<br>  File is not an image. </div>';
       } else {
         $galat = '<div class="box bg-danger"></i> Alert!<br>  File is not an image. </div>';
       }
@@ -51,17 +53,17 @@ if (!isset($_SESSION["mikhmon"])) {
 
 // Check file size
     if ($_FILES["UploadLogo"]["size"] > 2000000) {
-      if ($currency == in_array($currency, $cekindo['indo'])) {
-        $galat = '<div class="box bg-danger"></i> Alert!<br>  Ukuran file terlalu besar. </div>';
+      if (in_array($currency, $cekindo['indo'])) {
+        $galat = '<div class="box bg-danger"></i> Alert!<br>  File is too large. </div>';
       } else {
         $galat = '<div class="box bg-danger"></i> Alert!<br> File is too large. </div>';
       }
       $uploadOk = 0;
     }
 // Allow certain file formats
-    if (basename($_FILES["UploadLogo"]["name"] != "logo-" . $session . ".png")) {
-      if ($currency == in_array($currency, $cekindo['indo'])) {
-        $galat = '<div class="box bg-danger"></i> Alert!<br>  Hanya bisa upload logo-' . $session . '.png. </div>';
+    if (basename($uploadName) !== "logo-" . $session . ".png") {
+      if (in_array($currency, $cekindo['indo'])) {
+        $galat = '<div class="box bg-danger"></i> Alert!<br>  Only logo-' . e($session) . '.png are allowed. </div>';
       } else {
         $galat = '<div class="box bg-danger"></i> Alert!<br>  Only logo-' . $session . '.png are allowed. </div>';
       }
@@ -69,7 +71,7 @@ if (!isset($_SESSION["mikhmon"])) {
     }
 // Check if $uploadOk is set to 0 by an error
     if ($uploadOk == 0) {
-      if ($currency == in_array($currency, $cekindo['indo'])) {
+      if (in_array($currency, $cekindo['indo'])) {
         $galat = '<div class="box bg-danger"></i> Alert!<br>  File not uploaded. File name must be logo-'.$session.'.png</div>';
       } else {
         $galat = '<div class="box bg-danger"></i> Alert!<br>  File was not uploaded. File name must be  logo-'.$session.'.png</div>';
@@ -78,15 +80,15 @@ if (!isset($_SESSION["mikhmon"])) {
 // if everything is ok, try to upload file
     } else {
       if (move_uploaded_file($_FILES["UploadLogo"]["tmp_name"], $logo_file)) {
-        if ($currency == in_array($currency, $cekindo['indo'])) {
-          $galat = '<div class="box bg-success"></i> Alert!<br>  Success!</h5> File ' . basename($_FILES["UploadLogo"]["name"]) . ' telah diupload. </div>';
+        if (in_array($currency, $cekindo['indo'])) {
+          $galat = '<div class="box bg-success"></i> Alert!<br>  Success!</h5> The File ' . e(basename((string) ($_FILES["UploadLogo"]["name"] ?? ''))) . ' has been uploaded. </div>';
         } else {
-          $galat = '<div class="box bg-success"></i> Alert!<br>  Success!</h5> The File ' . basename($_FILES["UploadLogo"]["name"]) . ' has been uploaded. </div>';
+          $galat = '<div class="box bg-success"></i> Alert!<br>  Success!</h5> The File ' . e(basename((string) ($_FILES["UploadLogo"]["name"] ?? ''))) . ' has been uploaded. </div>';
         }
 
       } else {
-        if ($currency == in_array($currency, $cekindo['indo'])) {
-          $galat = '<div class="box bg-danger"></i> Alert!<br>  Terjadi masalah ketika upload file. Nama file harus logo-'.$session.'.png </div>';
+        if (in_array($currency, $cekindo['indo'])) {
+          $galat = '<div class="box bg-danger"></i> Alert!<br>  There was an error uploading your file. File name must be logo-'.e($session).'.png </div>';
         } else {
           $galat = '<div class="box bg-danger"></i> Alert!<br>  There was an error uploading your file. File name must be  logo-'.$session.'.png </div>';
         }
@@ -106,21 +108,18 @@ if (!isset($_SESSION["mikhmon"])) {
     <div class="card-body">
       <div>
     <?= $galat; ?>
-      <form action="" method="post" enctype="multipart/form-data">
+      <form class="stack-form" action="" method="post" enctype="multipart/form-data">
         <?= csrf_field(); ?>
-
-          <div class="pd-10"><?= $_format_file_name ?> : logo-<?= e($session); ?>.png </div>
+        <div class="field">
+          <label for="UploadLogo"><?= $_format_file_name ?> : logo-<?= e($session); ?>.png</label>
           <div class="input-group">
-            <div class="input-group-4 col-box-8">
-                <input style="cursor: pointer; " type="file" class="group-item group-item-l" name="UploadLogo" >
-            </div>
-            <div class="input-group-2 col-box-4">
-                <input style="cursor: pointer; font-size: 14px; padding:8px;" class="group-item group-item-r" type="submit" value="<?= $_upload ?>" title="Upload logo" name="submit">
-            </div>
-
+            <input id="UploadLogo" type="file" class="group-item" name="UploadLogo">
+            <input class="btn btn-primary" type="submit" value="<?= $_upload ?>" title="Upload logo" name="submit">
+          </div>
+        </div>
       </form>
     </div>
-      <div class="mr-t-10">
+      <div class="overflow mr-t-10">
       <table class="table table-bordered table-hover">
         <thead>
         <tr>

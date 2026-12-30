@@ -145,3 +145,35 @@ Also `lang/id.php` is the Indonesian translation; other lang files (en, es, tl, 
 ---
 
 *This audit is read-only. No code was changed.*
+
+## 7. Re-audit and fixes (2026-12-30)
+
+Second pass after the Phase 1 changes. Tested with PHP 8.2 (lint + built-in
+server smoke tests for login, sessions, settings, editor, upload, status).
+
+- **Admin login default password:** the legacy cipher decodes `aWNlbA==` to
+  `1234` (not `ice`). Fixed README, added constant-time checks, empty-password
+  rejection, and `session_regenerate_id()` on login.
+- **Legacy config migration:** fixed `$data['mikhmon'][2]` key in
+  `readcfg.php`; fixed `idleto` parsing (was storing `10+sessionname`);
+  migration now strips the guard line safely and syncs `qrbt` from
+  `include/quickbt.php`.
+- **Currency check:** `$currency == in_array(...)` was always true; replaced
+  with `in_array($currency, $cekindo['indo'])` in 32 places.
+- **Session settings:** reject empty/invalid names, block overwriting another
+  session on rename, whitelist `idleto`/`livereport`, redirect to sessions on
+  missing session instead of a redirect loop, validate `router=new-NNNN`.
+- **SQLite migration gaps:** `status/index.php`, `status/status.php`,
+  `status/ping-test.php`, and `process/getvalidprice.php` read legacy
+  `$data[$session]` without loading `readcfg.php`. Added the include.
+- **Router editor / upload:** fixed wrong relative include paths in
+  `vouchereditor.php` when loaded from `admin.php`, validated template names,
+  fixed upload filename check and escaped error messages.
+- **Router-down and error handling:** guarded failed RouterOS identity call,
+  fixed `end(explode(...))` (fatal on PHP 8), stopped logging `@`-suppressed
+  warnings, silenced `fsockopen` warning.
+- **Safety guards:** added CSRF check for report delete in `report/print.php`,
+  guarded includes for optional modules (`ppp/`, `makebinding`, `export`),
+  fixed `hotspot=binding` to load `ipbinding.php`.
+- **Menu/i18n:** fixed Add Router active state and translated remaining
+  Indonesian upload messages.

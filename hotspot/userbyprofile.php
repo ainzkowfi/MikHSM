@@ -27,7 +27,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <div class="col-12">
 <div class="card">
 <div class="card-header">
-	<h3><i class=" fa fa-users"></i> <?= $_vouchers ?> &nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="Reload data"></i></h3>
+	<h3><i class=" fa fa-users"></i> <?= $_vouchers ?> <i onclick="location.reload();" class="fa fa-refresh pointer" title="Reload data"></i></h3>
 </div>
 <div class="card-body">
 <div class="overflow" style="max-height: 80vh">	

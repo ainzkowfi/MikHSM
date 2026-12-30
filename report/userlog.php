@@ -20,9 +20,9 @@ if (!isset($_SESSION["mikhmon"])) {
 	header("Location:../admin.php?id=login");
 } else {
 
-	$idhr = $_GET['idhr'];
-	$idbl = $_GET['idbl'];
-	$remdata = ($_POST['remdata']);
+	$idhr = $_GET['idhr'] ?? '';
+	$idbl = $_GET['idbl'] ?? '';
+	$remdata = $_POST['remdata'] ?? null;
 
 
 	if (strlen($idhr) > "0") {
@@ -101,8 +101,8 @@ if (!isset($_SESSION["mikhmon"])) {
 </div>
 <div class="card-body">
 	<div>
-		<div style="padding-bottom: 5px; padding-top: 5px; display: table-row;">	   
-		  <input id="filterTable" type="text" class="form-control" style="float:left; margin-top: 6px; max-width: 150px;" placeholder="Search..">&nbsp;
+		<div class="action-bar toolbar-actions" style="padding-bottom: 5px; padding-top: 5px;">
+		  <input id="filterTable" type="text" class="form-control" style="margin:0; max-width:220px; flex:1 1 160px; float:none;" placeholder="Search..">
 		  <button class="btn bg-primary " onclick="exportTableToCSV('user-log-mikhmon-<?= $filedownload; ?>.csv')" title="Download user log"><i class="fa fa-download"></i> CSV</button>
 		  <button class="btn bg-primary " onclick="location.href='./?report=userlog&session=<?= e($session); ?>';" title="Reload all data"><i class="fa fa-search"></i> <?= $_all ?></button>
 		</div>

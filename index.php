@@ -25,12 +25,14 @@ $url = $_SERVER['REQUEST_URI'];
 
 // load session MikroTik
 
-$session = $_GET['session'];
+$session = $_GET['session'] ?? '';
 
 if (!isset($_SESSION["mikhmon"])) {
   header("Location:./admin.php?id=login");
+  exit;
 } elseif (empty($session)) {
   echo "<script>window.location='./admin.php?id=sessions'</script>";
+  exit;
 } else {
   $_SESSION["$session"] = $session;
   $setsession = $_SESSION["$session"];
@@ -56,7 +58,7 @@ if (!isset($_SESSION["mikhmon"])) {
 // theme  
   include('./include/theme.php');
   include('./settings/settheme.php');
-  if ($_SESSION['theme'] == "") {
+  if (empty($_SESSION['theme'])) {
     $theme = $theme;
     $themecolor = $themecolor;
   } else {
@@ -72,7 +74,7 @@ if (!isset($_SESSION["mikhmon"])) {
   $API->connect($iphost, $userhost, decrypt($passwdhost));
 
   $getidentity = $API->comm("/system/identity/print");
-  $identity = $getidentity[0]['name'];
+  $identity = is_array($getidentity) ? ($getidentity[0]['name'] ?? '') : '';
   
 
 // get variable
@@ -150,6 +152,7 @@ if (!isset($_SESSION["mikhmon"])) {
     session_destroy();
     echo "<script>sessionStorage.clear();</script>";
     echo "<script>window.location='./admin.php?id=login'</script>";
+    exit;
   }
 // redirect to home
   elseif (substr(explode("=", $url)[0],-9) == "/?session") {
@@ -357,7 +360,7 @@ elseif ($removeexpiredhotspotuser != "") {
 
 // hotspot bindings
   elseif ($hotspot == "binding") {
-    include_once('./hotspot/binding.php');
+    include_once('./hotspot/ipbinding.php');
   }
 
 // template editor
@@ -412,9 +415,12 @@ elseif ($removeexpiredhotspotuser != "") {
 
 // makebinding
   elseif ($macbinding != "") {
-    echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
-
-    include_once('./process/makebinding.php');
+    if (is_file(__DIR__ . '/process/makebinding.php')) {
+      echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
+      include_once('./process/makebinding.php');
+    } else {
+      echo "<b class='cl-w'>This feature is not available in this build.</b>";
+    }
   }
 
 // selling
@@ -429,7 +435,11 @@ elseif ($report == "resume-report") {
 
 // selling
 elseif ($report == "export") {
-  include_once('./report/export.php');
+  if (is_file(__DIR__ . '/report/export.php')) {
+    include_once('./report/export.php');
+  } else {
+    echo "<b class='cl-w'>This feature is not available in this build.</b>";
+  }
 }
 
 // selling
@@ -441,40 +451,40 @@ elseif ($report == "export") {
 
 // ppp secret
   elseif ($ppp == "secrets") {
-    include_once('./ppp/pppsecrets.php');
+    if (is_file(__DIR__ . '/ppp/pppsecrets.php')) { include_once('./ppp/pppsecrets.php'); } else { echo "<b class='cl-w'>This feature is not available in this build.</b>"; }
   }
 
 // ppp addsecret
   elseif ($ppp == "addsecret") {
-    include_once('./ppp/addsecret.php');
+    if (is_file(__DIR__ . '/ppp/addsecret.php')) { include_once('./ppp/addsecret.php'); } else { echo "<b class='cl-w'>This feature is not available in this build.</b>"; }
   }
 
 // ppp secretbyname
   elseif ($secretbyname != "") {
-    include_once('./ppp/secretbyname.php');
+    if (is_file(__DIR__ . '/ppp/secretbyname.php')) { include_once('./ppp/secretbyname.php'); } else { echo "<b class='cl-w'>This feature is not available in this build.</b>"; }
   }
 
 // remove enable disable secret
   elseif ($removesecr != "" || $enablesecr != "" || $disablesecr != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/psecret.php');
+    if (is_file(__DIR__ . '/process/psecret.php')) { include_once('./process/psecret.php'); } else { echo "<b class='cl-w'>This feature is not available in this build.</b>"; }
   }
 
 
 // ppp profile
   elseif ($ppp == "profiles") {
-    include_once('./ppp/pppprofile.php');
+    if (is_file(__DIR__ . '/ppp/pppprofile.php')) { include_once('./ppp/pppprofile.php'); } else { echo "<b class='cl-w'>This feature is not available in this build.</b>"; }
   }
 
 // add ppp profile
   elseif ($ppp == "add-profile") {
-    include_once('./ppp/addpppprofile.php');
+    if (is_file(__DIR__ . '/ppp/addpppprofile.php')) { include_once('./ppp/addpppprofile.php'); } else { echo "<b class='cl-w'>This feature is not available in this build.</b>"; }
   }
 
 // add ppp profile
 elseif ($ppp == "edit-profile") {
-  include_once('./ppp/profilebyname.php');
+  if (is_file(__DIR__ . '/ppp/profilebyname.php')) { include_once('./ppp/profilebyname.php'); } else { echo "<b class='cl-w'>This feature is not available in this build.</b>"; }
 }
 // remove enable disable profile
   elseif ($removepprofile != "") {
@@ -485,7 +495,7 @@ elseif ($ppp == "edit-profile") {
 
 // ppp active connection
   elseif ($ppp == "active") {
-    include_once('./ppp/pppactive.php');
+    if (is_file(__DIR__ . '/ppp/pppactive.php')) { include_once('./ppp/pppactive.php'); } else { echo "<b class='cl-w'>This feature is not available in this build.</b>"; }
   }
 
 // remove ppp active connection
@@ -513,11 +523,12 @@ elseif ($ppp == "edit-profile") {
 </div>
 <script src="./js/highcharts/highcharts.js"></script>
 <script src="./js/highcharts/themes/hc.<?= $theme; ?>.js"></script>
-<script src="./js/mikhmon-ui.<?= $theme; ?>.min.js"></script>
 <script src="./js/mikhmon.js?t=<?= str_replace(" ","_",date("Y-m-d H:i:s")); ?>"></script>
 
 <?php
-if ($hotspot == "dashboard" || substr(end(explode("/", $url)), 0, 8) == "?session") {
+$urlParts = explode("/", $url);
+$urlLast = end($urlParts);
+if ($hotspot == "dashboard" || substr($urlLast, 0, 8) == "?session") {
   echo '<script>
     $("#r_3").load("./dashboard/aload.php?session=' . $session . '&load=logs #r_3");  
     var interval1 = "' . ($areload * 1000) . '";

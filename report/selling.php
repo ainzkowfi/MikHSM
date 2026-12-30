@@ -197,7 +197,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
           sum+=parseFloat(cells[i].firstChild.data);
           
           var th = document.getElementById('total');
-    <?php if ($currency == in_array($currency, $cekindo['indo'])) {
+    <?php if (in_array($currency, $cekindo['indo'])) {
       echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),"","",".") ;';
 		} else {
 			echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),2,".",",") ;';
@@ -232,8 +232,8 @@ $(document).ready(function(){
 <div class="row">
 	<div class="row">
 	<div class="col-12">
-		<div style="padding-bottom: 5px; padding-top: 5px;">
-		  <input id="filterTable" type="text" class="form-control" style="float:left; margin-top: 6px; max-width: 150px;" placeholder="<?= $_search ?>">&nbsp;
+		<div class="action-bar toolbar-actions" style="padding-bottom: 5px; padding-top: 5px;">
+		  <input id="filterTable" type="text" class="form-control" style="margin:0; max-width:220px; flex:1 1 160px; float:none;" placeholder="<?= $_search ?>">
 		  <button name="help" class="btn bg-primary" onclick="location.href='#help';" title="Help"><i class="fa fa-question"></i> <?= $_help ?></button>
 		  <button class="btn bg-primary" onclick="exportTableToCSV('report-mikhmon-<?= $filedownload . $fprefix; ?>.csv')" title="Download selling report"><i class="fa fa-download"></i> CSV</button>
 			<button class="btn bg-primary" onclick="location.href='./?report=selling&session=<?= e($session); ?>';" title="Reload all data"><i class="fa fa-search"></i> <?= $_all ?></button>

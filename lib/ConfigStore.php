@@ -19,6 +19,23 @@ class ConfigStore
         $this->pdo->exec('PRAGMA journal_mode=WAL;');
         $this->initSchema();
         $this->migrateIfNeeded();
+        $this->syncQuickbt();
+    }
+
+    /**
+     * Keep the admin.qrbt flag in step with include/quickbt.php.
+     */
+    private function syncQuickbt(): void
+    {
+        $file = MIKHMON_ROOT . '/include/quickbt.php';
+        if (!is_file($file)) {
+            return;
+        }
+        $code = (string) file_get_contents($file);
+        if (preg_match('/\$qrbt\s*=\s*[\'"](enable|disable)[\'"]/', $code, $m)) {
+            $this->pdo->prepare('UPDATE admin SET qrbt = :q WHERE id = 1')
+                ->execute([':q' => $m[1]]);
+        }
     }
 
     private function initSchema(): void
@@ -75,17 +92,22 @@ class ConfigStore
         }
         // Execute the legacy file in a sandboxed scope to obtain $data.
         $data = [];
-        $code = file_get_contents($path);
-        // Strip the guard line we may have added.
-        $code = preg_replace('/^<\?php if \(!defined\(\'MIKHMON_ROOT\'\)\).*?\n/s', '', $code, 1);
+        $code = (string) file_get_contents($path);
+        // Strip the bootstrap guard line if present, then the opening tag.
+        $lines = preg_split('/\r\n|\r|\n/', $code);
+        if (isset($lines[0]) && strpos($lines[0], 'MIKHMON_ROOT') !== false) {
+            array_shift($lines);
+            $code = implode("\n", $lines);
+        }
+        $code = preg_replace('/^\s*<\?php\b/', '', $code, 1);
         // The file defines $data[...]. Eval in isolated scope.
         try {
-            eval('?>' . $code);
+            eval($code);
         } catch (Throwable $e) {
             error_log('Config migration eval failed: ' . $e->getMessage());
             return false;
         }
-        if (!isset($data) || !is_array($data)) {
+        if (!is_array($data)) {
             return false;
         }
         // Admin row.
@@ -129,7 +151,7 @@ class ConfigStore
             $areload     = (int) ($get(7, '*') ?: 10);
             $iface       = $get(8, '(') ?: '1';
             $infolp      = $get(9, ')');
-            $idleto      = $get(10, '=');
+            $idleto      = trim(explode('+', $get(10, '='))[0]);
             $sesname     = $get(10, '+') ?: $name;
             $livereport  = $get(11, '@!@') ?: 'disable';
 
@@ -213,11 +235,13 @@ class ConfigStore
         if (!$row) {
             return;
         }
+        // Never overwrite another existing session.
+        if ($this->getSession($new)) {
+            return;
+        }
         $row['sesname'] = $new;
         $this->saveSession($new, $row);
-        if ($new !== $old) {
-            $this->deleteSession($old);
-        }
+        $this->deleteSession($old);
     }
 
     public function getAdmin(): array

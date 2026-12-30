@@ -19,7 +19,7 @@
 // check url
 $url2 = explode("&set-theme", $url)[0];
 
-$gettheme = $_GET['set-theme'];
+$gettheme = $_GET['set-theme'] ?? '';
 $mtheme = array(
     "dark",
     "light",
@@ -37,9 +37,9 @@ $theme_color = array(
 );
 
 
-$themenum = array_search($gettheme, $mtheme);
+$themenum = array_search($gettheme, $mtheme, true);
 
-$getthemecolor = $theme_color[$themenum];
+$getthemecolor = $themenum !== false ? $theme_color[$themenum] : '';
 
 if (empty($gettheme)) {  
 

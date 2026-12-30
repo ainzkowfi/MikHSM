@@ -46,7 +46,7 @@ date_default_timezone_set($_SESSION['timezone']);
 			$getlocku = $getlocku;
 		}
 
-		if ($currency == in_array($currency, $cekindo['indo'])) {
+		if (in_array($currency, $cekindo['indo'])) {
 			$getprice = $currency . " " . number_format((float)$getprice, 0, ",", ".");
 		} else {
 			$getprice = $currency . " " . number_format((float)$getprice);
@@ -270,7 +270,7 @@ date_default_timezone_set($_SESSION['timezone']);
 	$ulock = $genuser1[6];
 	//$urlprint = "$umode-$ucode-$udate-$ucommt";
 	$urlprint = explode("|", decrypt($genu))[0];
-	if ($currency == in_array($currency, $cekindo['indo'])) {
+	if (in_array($currency, $cekindo['indo'])) {
 		$uprice = $currency . " " . number_format((float)$uprice, 0, ",", ".");
 		$suprice = $currency . " " . number_format((float)$suprice, 0, ",", ".");
 	} else {
@@ -291,7 +291,7 @@ date_default_timezone_set($_SESSION['timezone']);
 	<div class="card-body">
 <form autocomplete="off" method="post" action="">
 <?= csrf_field(); ?>
-	<div>
+	<div class="action-bar form-actions-top">
 		<?php if ($_SESSION['ubp'] != "") {
 		echo "    <a class='btn bg-warning' href='./?hotspot=users&profile=" . $_SESSION['ubp'] . "&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
 	} elseif ($_SESSION['vcr'] = "active") {

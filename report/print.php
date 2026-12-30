@@ -21,7 +21,7 @@ if (!isset($_SESSION["mikhmon"])) {
 } else {
   
   // load session MikroTik
-  $session = $_GET['session'];
+  $session = $_GET['session'] ?? '';
 
   // lang
   include('../include/lang.php');
@@ -37,9 +37,10 @@ if (!isset($_SESSION["mikhmon"])) {
   $API = new RouterosAPI();
   $API->debug = false;
 
-	$idhr = $_GET['idhr'];
-	$idbl = $_GET['idbl'];
-	$idbl2 = explode("/",$idhr)[0].explode("/",$idhr)[2];
+	$idhr = $_GET['idhr'] ?? '';
+	$idbl = $_GET['idbl'] ?? '';
+	$idhrParts = explode("/", $idhr);
+	$idbl2 = ($idhrParts[0] ?? '') . ($idhrParts[2] ?? '');
 	if ($idhr != ""){
 		$_SESSION['report'] = "&idhr=".$idhr;
 	} elseif ($idbl != ""){
@@ -48,11 +49,14 @@ if (!isset($_SESSION["mikhmon"])) {
 		$_SESSION['report'] = "";
 	}
 	$_SESSION['idbl'] = $idbl;
-	$remdata = ($_POST['remdata']);
-	$prefix = $_GET['prefix'];
-	$fcomment = $_GET['comment'];
-	$range = $_GET['range'];
-	if(!empty($range)){$trange = "[".$range."]";}
+	$remdata = $_POST['remdata'] ?? null;
+	if ($remdata !== null && !csrf_verify($_POST['_csrf'] ?? null)) {
+		die('Invalid CSRF token.');
+	}
+	$prefix = $_GET['prefix'] ?? '';
+	$fcomment = $_GET['comment'] ?? '';
+	$range = $_GET['range'] ?? '';
+	$trange = !empty($range) ? "[".$range."]" : '';
 	
 	$pcomment = substr($prefix, 0,2);
 	if($pcomment == "!!"){
@@ -63,7 +67,7 @@ if (!isset($_SESSION["mikhmon"])) {
 	$timezone = $gettimezone[0]['time-zone-name'];
 	date_default_timezone_set($timezone);
 
-	if (isset($remdata)) {
+	if ($remdata !== null) {
 		if (strlen($idhr) > "0") {
 			if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
 				$API->write('/system/script/print', false);
@@ -243,7 +247,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
           
           var th = document.getElementById('total');
           
-    <?php if ($currency == in_array($currency, $cekindo['indo'])) {
+    <?php if (in_array($currency, $cekindo['indo'])) {
       echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),"","",".") ;';
 		} else {
 			echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),2,".",",") ;';

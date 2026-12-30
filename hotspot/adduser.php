@@ -89,7 +89,7 @@ if (!isset($_SESSION["mikhmon"])) {
   <div class="card-body">
 <form autocomplete="off" method="post" action="">
 <?= csrf_field(); ?>  
-  <div>
+  <div class="action-bar form-actions-top">
   <?php if ($_SESSION['ubp'] != "") {
     echo "    <a class='btn bg-warning' href='./?hotspot=users&profile=" . $_SESSION['ubp'] . "&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
   } else {

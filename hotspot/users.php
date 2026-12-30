@@ -76,23 +76,22 @@ if (!isset($_SESSION["mikhmon"])) {
 <div class="col-12">
 <div class="card">
 <div class="card-header">
-    <h3><i class="fa fa-users"></i> <?= $_users ?>
-      <span style="font-size: 14px">
-        <?php
-        if ($counttuser == 0) {
-          echo "<script>window.location='./?hotspot=users&profile=all&session=" . $session . "</script>";
-        } ?>
-         &nbsp; | &nbsp; <a href="./?hotspot-user=add&session=<?= e($session); ?>" title="Add User"><i class="fa fa-user-plus"></i> <?= $_add ?></a>
-        &nbsp; | &nbsp; <a href="./?hotspot-user=generate&session=<?= e($session); ?>" title="Generate User"><i class="fa fa-users"></i> <?= $_generate ?></a>
-         &nbsp; | &nbsp; <a href="<?= str_replace("=users", "=export-users", $url); ?>&export=script" title="Download User List as Mikrotik Script"><i class="fa fa-download"></i> Script</a>&nbsp; | &nbsp; <a href="<?= str_replace("=users", "=export-users", $url); ?>&export=csv" title="Download User List as CSV"><i class="fa fa-download"></i> CSV</a>
-        </span>  &nbsp;
-        <small id="loader" style="display: none;" ><i><i class='fa fa-circle-o-notch fa-spin'></i> <?= $_processing ?> </i></small>
-    </h3>
-    
+  <h3><i class="fa fa-users"></i> <?= $_users ?>
+    <?php if ($counttuser == 0) {
+      echo "<script>window.location='./?hotspot=users&profile=all&session=" . $session . "</script>";
+    } ?>
+  </h3>
+  <div class="action-bar">
+    <a class="btn btn-secondary btn-sm" href="./?hotspot-user=add&session=<?= e($session); ?>" title="Add User"><i class="fa fa-user-plus"></i> <?= $_add; ?></a>
+    <a class="btn btn-secondary btn-sm" href="./?hotspot-user=generate&session=<?= e($session); ?>" title="Generate User"><i class="fa fa-users"></i> <?= $_generate; ?></a>
+    <a class="btn btn-ghost btn-sm" href="<?= str_replace("=users", "=export-users", $url); ?>&export=script" title="Download User List as Mikrotik Script"><i class="fa fa-download"></i> Script</a>
+    <a class="btn btn-ghost btn-sm" href="<?= str_replace("=users", "=export-users", $url); ?>&export=csv" title="Download User List as CSV"><i class="fa fa-download"></i> CSV</a>
+  </div>
+  <small id="loader" style="display: none;"><i><i class='fa fa-circle-o-notch fa-spin'></i> <?= $_processing ?></i></small>
 </div>
 <div class="card-body">
   <div class="row">
-   <div class="col-6 pd-t-5 pd-b-5">
+   <div class="col-12 pd-t-5 pd-b-5">
   <div class="input-group">
     <div class="input-group-4 col-box-4">
       <input id="filterTable" type="text" style="padding:5.8px;" class="group-item group-item-l" placeholder="<?= $_search ?>">
@@ -141,7 +140,8 @@ if (!isset($_SESSION["mikhmon"])) {
   </div>
   </div>
  
-  <div class="col-6">
+  <div class="col-12">
+    <div class="action-bar toolbar-actions">
     <?php if ($comm != "") { ?>
   <button class="btn bg-red" onclick="if(confirm('Are you sure to delete username by comment (<?= e($comm); ?>)?')){loadpage('./?remove-hotspot-user-by-comment=<?= e($comm); ?>&<?= csrf_query(); ?>&session=<?= e($session); ?>');loader();}else{}" title="Remove user by comment <?= e($comm); ?>">  <i class="fa fa-trash"></i> <?= $_by_comment ?></button>
     <?php ; }else if ($exp == "1"){ ?>
@@ -152,7 +152,7 @@ if (!isset($_SESSION["mikhmon"])) {
     var comm = document.getElementById('comment').value;
     var url = "./voucher/print.php?id="+comm+"&"+a+"="+b+"&session=<?= e($session); ?>";
     if (comm === "" ){
-      <?php if ($currency == in_array($currency, $cekindo['indo'])) { ?>
+      <?php if (in_array($currency, $cekindo['indo'])) { ?>
       alert('Please select at least one Comment first!');
       <?php
     } else { ?>
@@ -167,6 +167,7 @@ if (!isset($_SESSION["mikhmon"])) {
   <button class="btn bg-primary" title='Print' onclick="printV('qr','no');"><i class="fa fa-print"></i> <?= $_print_default ?></button>
   <button class="btn bg-primary" title='Print QR' onclick="printV('qr','yes');"><i class="fa fa-print"></i> <?= $_print_qr ?></button>
   <button class="btn bg-primary" title='Print Small'onclick="printV('small','yes');"><i class="fa fa-print"></i> <?= $_print_small ?></button>
+    </div>
   </div>
 </div>
 <div class="overflow mr-t-10 box-bordered" style="max-height: 75vh">

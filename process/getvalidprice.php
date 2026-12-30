@@ -20,10 +20,11 @@ if (!isset($_SESSION["mikhmon"])) {
   header("Location:../admin.php?id=login");
 } else {
 // load session MikroTik
-  $session = $_GET['session'];
+  $session = $_GET['session'] ?? '';
 
 // load config
   include('../include/config.php');
+  include('../include/readcfg.php');
   $iphost = explode('!', $data[$session][1])[1];
   $userhost = explode('@|@', $data[$session][2])[1];
   $passwdhost = explode('#|#', $data[$session][3])[1];

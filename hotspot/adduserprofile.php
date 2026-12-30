@@ -138,7 +138,7 @@ if (!isset($_SESSION["mikhmon"])) {
   <div class="card-body">
 <form autocomplete="off" method="post" action="">
 <?= csrf_field(); ?>
-  <div>
+  <div class="action-bar form-actions-top">
     <a class="btn bg-warning" href="./?hotspot=user-profiles&session=<?= e($session); ?>"> <i class="fa fa-close btn-mrg"></i> <?= $_close ?></a>
     <button type="submit" name="save" class="btn bg-primary btn-mrg" ><i class="fa fa-save btn-mrg"></i> <?= $_save ?></button>
   </div>
@@ -243,7 +243,7 @@ if (!isset($_SESSION["mikhmon"])) {
 function remSpace() {
   var upName = document.getElementsByName("name")[0];
   var newUpName = upName.value.replace(/\s/g, "-");
-  //alert("<?php if ($currency == in_array($currency, $cekindo['indo'])) {
+  //alert("<?php if (in_array($currency, $cekindo['indo'])) {
             echo "Profile name must not contain spaces.";
           } else {
             echo "Profile name must not contain spaces.";

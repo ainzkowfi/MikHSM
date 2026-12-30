@@ -16,35 +16,35 @@
  *		You should have received a copy of the GNU General Public License
  *		along with this program.		If not, see <http://www.gnu.org/licenses/>.
  */
+$uiTheme = $theme ?? 'dark';
+$uiScheme = in_array($uiTheme, ['light', 'blue', 'green', 'pink'], true) ? 'light' : 'dark';
 ?>
 <!DOCTYPE html>
-<html>
+<html data-theme="<?= e($uiTheme); ?>">
 	<head>
-		<title>MIKHMON <?= e($hotspotname); ?></title>
+		<title>MIKHMON <?= e($hotspotname ?? ''); ?></title>
 		<meta charset="utf-8">
 		<meta http-equiv="cache-control" content="private" />
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<!-- Tell the browser to be responsive to screen width -->
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 		<!-- Theme color -->
-		<meta name="theme-color" content="<?= $themecolor ?>" />
+		<meta name="theme-color" content="<?= e($themecolor ?? '#14181b'); ?>" />
+		<meta name="color-scheme" content="<?= $uiScheme; ?>" />
 		<!-- Font Awesome -->
 		<link rel="stylesheet" type="text/css" href="css/font-awesome/css/font-awesome.min.css" />
 		<!-- Mikhmon UI -->
-		<link rel="stylesheet" href="css/mikhmon-ui.<?= $theme; ?>.min.css">
-		<!-- Mobile baseline -->
+		<link rel="stylesheet" href="css/mikhmon-ui.<?= e($uiTheme); ?>.min.css">
+		<!-- Application UI (mobile-first) -->
 		<link rel="stylesheet" href="css/mobile.css">
 		<!-- favicon -->
 		<link rel="icon" href="./img/favicon.png" />
 		<!-- jQuery -->
 		<script src="js/jquery.min.js"></script>
+		<script src="js/app.js" defer></script>
 		<!-- pace -->
-		<link href="css/pace.<?= $theme; ?>.css" rel="stylesheet" />
+		<link href="css/pace.<?= e($uiTheme); ?>.css" rel="stylesheet" />
 		<script src="js/pace.min.js"></script>
-
-		
 	</head>
 	<body>
 		<div class="wrapper">
-
-			

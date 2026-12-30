@@ -16,7 +16,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-if (substr($_SERVER["REQUEST_URI"], -11) == "readcfg.php") {
+if (substr((string) ($_SERVER["REQUEST_URI"] ?? ''), -11) == "readcfg.php") {
     header("Location:./");
     exit;
 }
@@ -29,11 +29,12 @@ $data = []; // legacy compat shape
 $admin = $configStore->getAdmin();
 $useradm = (string) ($admin['useradm'] ?? 'mikhmon');
 $passadm = (string) ($admin['passadm'] ?? '');
+$qrbt = (string) ($admin['qrbt'] ?? 'disable');
 
 // Populate legacy $data['mikhmon'] shape for old code paths.
 $data['mikhmon'] = [
-    '1' => 'mikhmon<|<' . $useradm,
-    'mikhmon>|>' . $passadm,
+    1 => 'mikhmon<|<' . $useradm,
+    2 => 'mikhmon>|>' . $passadm,
 ];
 
 // Session settings.
@@ -86,7 +87,7 @@ foreach ($configStore->allSessionNames() as $sname) {
         7  => $sname . '*' . ($r['areload'] ?? '10'),
         8  => $sname . '(' . ($r['iface'] ?? '1'),
         9  => $sname . ')' . ($r['infolp'] ?? ''),
-        10 => $sname . '=' . ($r['idleto'] ?? '10'),
+        10 => $sname . '=' . ($r['idleto'] ?? '10') . '+' . ($r['sesname'] ?? $sname),
         11 => $sname . '@!@' . ($r['livereport'] ?? 'disable'),
     ];
 }

@@ -46,7 +46,7 @@ include('./include/quickbt.php');
 include('./include/theme.php');
 include('./settings/settheme.php');
 include('./settings/setlang.php');
-if ($_SESSION['theme'] == "") {
+if (empty($_SESSION['theme'])) {
     $theme = $theme;
     $themecolor = $themecolor;
   } else {
@@ -65,7 +65,7 @@ include_once('./lib/formatbytesbites.php');
 ?>
     
 <?php
-if ($id == "login" || substr($url, -1) == "p") {
+if ($id == "login") {
 
   if (isset($_POST['login'])) {
     if (!csrf_verify($_POST['_csrf'] ?? null)) {
@@ -73,11 +73,13 @@ if ($id == "login" || substr($url, -1) == "p") {
     } else {
     $user = (string) ($_POST['user'] ?? '');
     $pass = (string) ($_POST['pass'] ?? '');
-    if ($user == $useradm && $pass == decrypt($passadm)) {
+    $storedPass = $passadm !== '' ? decrypt($passadm) : '';
+    if ($passadm !== '' && hash_equals($useradm, $user) && hash_equals($storedPass, $pass)) {
+      session_regenerate_id(true);
       $_SESSION["mikhmon"] = $user;
 
         echo "<script>window.location='./admin.php?id=sessions'</script>";
-    
+        exit;
     } else {
       $error = '<div style="width: 100%; padding:5px 0px 5px 0px; border-radius:5px;" class="bg-danger"><i class="fa fa-ban"></i> Alert!<br>Invalid username or password.</div>';
     }
@@ -103,7 +105,7 @@ if ($id == "login" || substr($url, -1) == "p") {
         return false;
     };
     </script>';*/
-} elseif ($id == "settings" && !empty($session) || $id == "settings" && !empty($router)) {
+} elseif ($id == "settings" && (!empty($session) || !empty($router))) {
   include_once('./include/menu.php');
   include_once('./settings/settings.php');
   echo '
@@ -125,7 +127,7 @@ if ($id == "login" || substr($url, -1) == "p") {
   } else {
     $_SESSION["connect"] = "<b class='text-red'>Not Connected</b>";
     $nl = '\n';
-    if ($currency == in_array($currency, $cekindo['indo'])) {
+    if (in_array($currency, $cekindo['indo'])) {
       echo "<script>alert('Mikhmon not connected!".$nl."Please check the IP, User, Password and make sure the API port is enabled.".$nl."If you use a VPN connection, make sure the VPN is connected.')</script>";
     }else{
       echo "<script>alert('Mikhmon not connected!".$nl."Please check the IP, User, Password and port API must be enabled.')</script>";
@@ -182,9 +184,7 @@ if ($id == "login" || substr($url, -1) == "p") {
 	echo "<script>window.location='./admin.php?id=sessions'</script>";
 }
 ?>
-<script src="js/mikhmon-ui.<?= $theme; ?>.min.js"></script>
 <script src="js/mikhmon.js?t=<?= str_replace(" ","_",date("Y-m-d H:i:s")); ?>"></script>
-<?php include('./include/info.php'); ?>
 </body>
 </html>
 

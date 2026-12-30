@@ -16,371 +16,358 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+$activeHome = $activeUsers = $activeAddUser = $activeGenUser = $activeUserProfile = $activeAddProfile = $activeProfiles = $activeQuick = $activeVouchers = $activeHotspotActive = $activeHosts = $activeBindings = $activeCookies = $activeLease = $activeTraffic = $activeLog = $activeUserLog = $activeSel = $activeSett = $activeSettList = $activeAddRouter = $activeAbout = $activeUpload = $activeEditor = $activeSch = $mpage = '';
+
 if (!isset($_SESSION["mikhmon"])) {
   header("Location:../admin.php?id=login");
 } else {
 
-  include ('./include/version.php');
+  include('./include/version.php');
 
-  $btnmenuactive = "font-weight: bold;background-color: #f9f9f9; color: #000000";
-  if ($hotspot == "dashboard" || substr(end(explode("/", $url)), 0, 8) == "?session") {
-    $shome = "active";
+  $urlParts = explode("/", $url ?? '');
+  $urlTail = end($urlParts);
+  $isDashboard = ($hotspot ?? '') == "dashboard" || substr($urlTail, 0, 8) == "?session";
+
+  if ($isDashboard) {
     $mpage = $_dashboard;
-  } elseif ($hotspot == "quick-print" || $hotspot == "list-quick-print") {
-    $squick = "active";
-    $mpage = $_quick_print;   
-  } elseif ($hotspot == "users" || $userbyprofile != "" || $hotspot == "export-users" || $removehotspotuserbycomment != "" || $removehotspotuser != "" || $removehotspotusers != "" || $disablehotspotuser || $enablehotspotuser != "") {
-    $susersl = "active";
-    $susers = "active";
+    $activeHome = "active";
+  } elseif (($hotspot ?? '') == "quick-print" || ($hotspot ?? '') == "list-quick-print") {
+    $mpage = $_quick_print;
+    $activeQuick = "active";
+  } elseif (($hotspot ?? '') == "users" || ($userbyprofile ?? '') != "" || ($hotspot ?? '') == "export-users" || ($removehotspotuserbycomment ?? '') != "" || ($removehotspotuser ?? '') != "" || ($removehotspotusers ?? '') != "" || ($disablehotspotuser ?? '') != "" || ($enablehotspotuser ?? '') != "") {
     $mpage = $_users;
-    $umenu = "menu-open";
-  } elseif ($hotspotuser == "add") {
-    $sadduser = "active";
+    $activeUsers = "active";
+  } elseif (($hotspotuser ?? '') == "add") {
     $mpage = $_users;
-    $susers = "active";
-    $umenu = "menu-open";
-  } elseif ($hotspotuser == "generate") {
-    $sgenuser = "active";
+    $activeAddUser = "active";
+  } elseif (($hotspotuser ?? '') == "generate") {
     $mpage = $_users;
-    $susers = "active";
-    $umenu = "menu-open";
-  } elseif ($userbyname != ""  || $resethotspotuser != "") {
-    $susers = "active";
+    $activeGenUser = "active";
+  } elseif (($userbyname ?? '') != "" || ($resethotspotuser ?? '') != "") {
     $mpage = $_users;
-    $umenu = "menu-open";
-  } elseif ($hotspot == "user-profiles") {
-    $suserprofiles = "active";
-    $suserprof = "active";
+  } elseif (($hotspot ?? '') == "user-profiles") {
     $mpage = $_user_profile;
-    $upmenu = "menu-open";
-  } elseif ($hotspot == "active" || $removeuseractive != "") {
-    $sactive = "active";
+    $activeProfiles = "active";
+  } elseif (($hotspot ?? '') == "active" || ($removeuseractive ?? '') != "") {
     $mpage = $_hotspot_active;
-    $hamenu = "menu-open";
-  } elseif ($hotspot == "hosts" || $hotspot == "hostp" || $hotspot == "hosta" || $removehost != "") {
-    $shosts = "active";
+    $activeHotspotActive = "active";
+  } elseif (($hotspot ?? '') == "hosts" || ($hotspot ?? '') == "hostp" || ($hotspot ?? '') == "hosta" || ($removehost ?? '') != "") {
     $mpage = $_hosts;
-    $hmenu = "menu-open";
-  } elseif ($hotspot == "dhcp-leases") {
-    $slease = "active";
+    $activeHosts = "active";
+  } elseif (($hotspot ?? '') == "dhcp-leases") {
     $mpage = $_dhcp_leases;
-  } elseif ($minterface == "traffic-monitor") {
-    $strafficmonitor = "active";
-    $mpage = $_traffic_monitor;  
-  } elseif ($hotspot == "ipbinding" || $hotspot == "binding" || $removeipbinding != "" || $enableipbinding != "" || $disableipbinding != "") {
-    $sipbind = "active";
+    $activeLease = "active";
+  } elseif (($minterface ?? '') == "traffic-monitor") {
+    $mpage = $_traffic_monitor;
+    $activeTraffic = "active";
+  } elseif (($hotspot ?? '') == "ipbinding" || ($hotspot ?? '') == "binding" || ($removeipbinding ?? '') != "" || ($enableipbinding ?? '') != "" || ($disableipbinding ?? '') != "") {
     $mpage = $_ip_bindings;
-    $ibmenu = "menu-open";
-  } elseif ($hotspot == "template-editor") {
-    $ssett = "active";
-    $teditor = "active";
+    $activeBindings = "active";
+  } elseif (($hotspot ?? '') == "template-editor") {
     $mpage = $_template_editor;
-    $settmenu = "menu-open";
-  } elseif ($hotspot == "uplogo") {
-    $ssett = "active";
-    $uplogo = "active";
+    $activeEditor = "active";
+  } elseif (($hotspot ?? '') == "uplogo") {
     $mpage = $_upload_logo;
-    $settmenu = "menu-open";
-  } elseif ($hotspot == "cookies" || $removecookie != "") {
-    $scookies = "active";
+    $activeUpload = "active";
+  } elseif (($hotspot ?? '') == "cookies" || ($removecookie ?? '') != "") {
     $mpage = $_hotspot_cookies;
-    $cmenu = "menu-open";
-  } elseif ($hotspot == "log") {
-    $log = "active";
-    $slog = "active";
+    $activeCookies = "active";
+  } elseif (($hotspot ?? '') == "log") {
     $mpage = $_hotspot_log;
-    $lmenu = "menu-open";
-  } elseif ($report == "userlog") {
-    $log = "active";
-    $sulog = "active";
+    $activeLog = "active";
+  } elseif (($report ?? '') == "userlog") {
     $mpage = $_user_log;
-    $lmenu = "menu-open";
-  } elseif ($ppp == "secrets" || $ppp == "addsecret" || $enablesecr != "" || $disablesecr != "" || $removesecr != "" || $secretbyname != "") {
-    $mppp = "active";
-    $ssecrets = "active";
+    $activeUserLog = "active";
+  } elseif (($ppp ?? '') == "secrets" || ($ppp ?? '') == "addsecret" || ($enablesecr ?? '') != "" || ($disablesecr ?? '') != "" || ($removesecr ?? '') != "" || ($secretbyname ?? '') != "") {
     $mpage = $_ppp_secrets;
-    $pppmenu = "menu-open";
-  } elseif ($ppp == "profiles" || $removepprofile != "" || $ppp == "add-profile" || $ppp == "edit-profile"  ) {
-    $mppp = "active";
-    $spprofile = "active";
+  } elseif (($ppp ?? '') == "profiles" || ($removepprofile ?? '') != "" || ($ppp ?? '') == "add-profile" || ($ppp ?? '') == "edit-profile") {
     $mpage = $_ppp_profiles;
-    $pppmenu = "menu-open";
-  } elseif ($ppp == "active" || $removepactive != "") {
-    $mppp = "active";
-    $spactive = "active";
+  } elseif (($ppp ?? '') == "active" || ($removepactive ?? '') != "") {
     $mpage = $_ppp_active;
-    $pppmenu = "menu-open";
-  } elseif ($sys == "scheduler" || $enablesch != "" || $disablesch != "" || $removesch != "") {
-    $sysmenu = "active";
-    $ssch = "active";
+  } elseif (($sys ?? '') == "scheduler" || ($enablesch ?? '') != "" || ($disablesch ?? '') != "" || ($removesch ?? '') != "") {
     $mpage = $_system_scheduler;
-    $schmenu = "menu-open";
-  } elseif ($report == "selling" || $report == "resume-report") {
-    $sselling = "active";
+    $activeSch = "active";
+  } elseif (($report ?? '') == "selling" || ($report ?? '') == "resume-report") {
     $mpage = $_report;
-  } elseif ($userprofile == "add") {
-    $suserprof = "active";
-    $sadduserprof = "active";
+    $activeSel = "active";
+  } elseif (($userprofile ?? '') == "add") {
     $mpage = $_user_profile;
-    $upmenu = "menu-open";
-  } elseif ($userprofilebyname != "") {
-    $suserprof = "active";
+    $activeAddProfile = "active";
+  } elseif (($userprofilebyname ?? '') != "") {
     $mpage = $_user_profile;
-    $upmenu = "menu-open";
-  } elseif ($hotspot == "users-by-profile") {
-    $susersbp = "active";
+    $activeProfiles = "active";
+  } elseif (($hotspot ?? '') == "users-by-profile") {
     $mpage = $_vouchers;
-  } elseif ($userbyname != "") {
-    $mpage = $_users;
-    $susers = "active";
-  } elseif ($hotspot == "about") {
+    $activeVouchers = "active";
+  } elseif (($hotspot ?? '') == "about") {
     $mpage = $_about;
-    $sabout = "active";
-  } elseif ($id == "sessions" || $id == "remove" || $router == "new") {
-    $ssesslist = "active";
+    $activeAbout = "active";
+  } elseif (($id ?? '') == "sessions" || ($id ?? '') == "remove" || ($router ?? '') == "new") {
     $mpage = $_admin_settings;
-  } elseif ($id == "settings" && $session == "new") {
-    $snsettings = "active";
+    $activeSettList = "active";
+  } elseif (($id ?? '') == "settings" && strpos((string) ($router ?? ''), 'new-') === 0) {
     $mpage = $_add_router;
-  } elseif ($id == "settings" || $id == "connect") {
-    $ssettings = "active";
+    $activeAddRouter = "active";
+  } elseif (($id ?? '') == "settings" || ($id ?? '') == "connect") {
     $mpage = $_session_settings;
-  } elseif ($id == "about") {
-    $sabout = "active";
+    $activeSett = "active";
+  } elseif (($id ?? '') == "about") {
     $mpage = $_about;
-  } elseif ($id == "uplogo") {
-    $suplogo = "active";
+    $activeAbout = "active";
+  } elseif (($id ?? '') == "uplogo") {
     $mpage = $_upload_logo;
-  } elseif ($id == "editor") {
-    $seditor = "active";
+    $activeUpload = "active";
+  } elseif (($id ?? '') == "editor") {
     $mpage = $_template_editor;
+    $activeEditor = "active";
   }
 }
 
-if($idleto != "disable"){
-  $didleto = 'display:block;';
-}else{
-  $didleto = 'display:none;';
-}
+$didleto = ($idleto ?? '') != "disable" ? 'display:inline-flex;' : 'display:none;';
 ?>
-<span style="display:none;" id="idto"><?= $idleto ;?></span>
+<span style="display:none;" id="idto"><?= e($idleto ?? ''); ?></span>
 
+<?php if (($id ?? '') != "") { ?>
 
-<?php if ($id != "") { ?>
-
-<div id="navbar" class="navbar">
+<header id="navbar" class="navbar">
   <div class="navbar-left">
-    <a id="brand" class="text-center" href="javascript:void(0)">MIKHMON</a>
+    <button id="openNav" class="icon-btn nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidenav" aria-expanded="false"><i class="fa fa-bars"></i></button>
+    <a id="brand" class="brand" href="./admin.php?id=sessions">MIKHMON</a>
+    <span id="cpage" class="navbar-title"><?= e($mpage ?: 'MIKHMON'); ?></span>
+  </div>
+  <div class="navbar-right">
+    <span class="navbar-timer" title="Idle timeout" style="<?= $didleto; ?>"><i class="fa fa-clock-o"></i><span id="timer"></span></span>
+    <a id="logout" class="btn btn-ghost" href="./admin.php?id=logout"><i class="fa fa-sign-out"></i><span class="btn-label"><?= e($_logout ?? 'Logout'); ?></span></a>
+  </div>
+</header>
 
-<a id="openNav" class="navbar-hover" href="javascript:void(0)"><i class="fa fa-bars"></i></a>
-<a id="closeNav" class="navbar-hover" href="javascript:void(0)"><i class="fa fa-bars"></i></a>
-<a id="cpage" class="navbar-left" href="javascript:void(0)"><?= $mpage; ?></a>
-</div>
- <div class="navbar-right">
-  <a id="logout" href="./admin.php?id=logout" ><i class="fa fa-sign-out mr-1"></i> <?= $_logout ?></a>
-  <select class="stheme ses text-right mr-t-10 pd-5">
-    <option> <?= $_theme?></option>
-    <?php for ($i = 0; $i < count($mtheme); $i++) {
-      echo '<option value="'.$url.'&set-theme='.$mtheme[$i],'">'.ucfirst($mtheme[$i]),'</option>';
-    }
-    ?>
-  </select>
-  <select class="slang ses text-right mr-t-10 pd-5">
-    <option> <?= $language ?></option>
-    <?php 
-      $fileList = glob('lang/*');
-      foreach($fileList as $filename){
-        if(is_file($filename)){
-          $filename = substr(explode("/",$filename)[1],0,-4);
-          if($filename == "isocodelang"){}else{
-            echo '<option value="'.$url.'&setlang=' . $filename . '">'. $isocodelang[$filename]. '</option>'; 
-         }   
+<aside id="sidenav" class="sidenav" aria-label="Navigation">
+  <div class="sidenav-head">
+    <a class="sidenav-brand" href="./admin.php?id=sessions"><img src="img/favicon.png" alt=""><span>MIKHMON</span></a>
+    <button type="button" class="icon-btn" id="navClose" aria-label="Close navigation"><i class="fa fa-times"></i></button>
+  </div>
+
+  <div class="nav-identity">
+    <span class="nav-identity-label">Router session</span>
+    <strong><?= e(($sesname ?? '') !== '' ? $sesname : (($session ?? '') !== '' ? $session : 'Admin console')); ?></strong>
+    <?php if (($hotspotname ?? '') !== '') { ?><small><?= e($hotspotname); ?></small><?php } ?>
+  </div>
+
+  <?php if (($id == "settings" && ($session ?? '') == "new") || ($id == "settings" && ($router ?? '') == "new")) {
+  } else if ($id == "settings" || $id == "editor" || $id == "uplogo" || $id == "connect") { ?>
+  <nav class="nav-group">
+    <a class="connect <?= $activeHome; ?>" id="<?= e($session ?? ''); ?>&c=settings"><i class="fa fa-tachometer"></i> <?= e($_dashboard ?? ''); ?></a>
+    <a href="./admin.php?id=settings&session=<?= e($session ?? ''); ?>" class="<?= $activeSett; ?>" title="Session settings"><i class="fa fa-gear"></i> <?= e($_session_settings ?? ''); ?></a>
+    <a href="./admin.php?id=uplogo&session=<?= e($session ?? ''); ?>" class="<?= $activeUpload; ?>"><i class="fa fa-upload"></i> <?= e($_upload_logo ?? ''); ?></a>
+    <a href="./admin.php?id=editor&template=default&session=<?= e($session ?? ''); ?>" class="<?= $activeEditor; ?>"><i class="fa fa-edit"></i> <?= e($_template_editor ?? ''); ?></a>
+  </nav>
+  <?php } ?>
+
+  <nav class="nav-group">
+    <div class="nav-label">Admin</div>
+    <a href="./admin.php?id=sessions" class="<?= $activeSettList; ?>"><i class="fa fa-gear"></i> <?= e($_admin_settings ?? ''); ?></a>
+    <a href="./admin.php?id=settings&router=new-<?= rand(1111, 9999); ?>" class="<?= $activeAddRouter; ?>"><i class="fa fa-plus"></i> <?= e($_add_router ?? ''); ?></a>
+    <a href="./admin.php?id=about" class="<?= $activeAbout; ?>"><i class="fa fa-info-circle"></i> <?= e($_about ?? ''); ?></a>
+  </nav>
+
+  <nav class="nav-group nav-preferences">
+    <div class="nav-label">Appearance</div>
+    <label class="nav-field" for="themeSelect"><span>Theme</span>
+      <select id="themeSelect" class="stheme">
+        <option value=""><?= e($_theme ?? 'Theme'); ?></option>
+        <?php for ($i = 0; $i < count($mtheme); $i++) { ?>
+        <option value="<?= e($url ?? ''); ?>&set-theme=<?= e($mtheme[$i]); ?>"><?= e(ucfirst($mtheme[$i])); ?></option>
+        <?php } ?>
+      </select>
+    </label>
+    <label class="nav-field" for="langSelect"><span>Language</span>
+      <select id="langSelect" class="slang">
+        <option value=""><?= e($language ?? 'Language'); ?></option>
+        <?php
+        $fileList = glob('lang/*');
+        foreach ($fileList as $filename) {
+          if (is_file($filename)) {
+            $code = substr(explode("/", $filename)[1], 0, -4);
+            if ($code != "isocodelang") {
+              echo '<option value="' . e($url ?? '') . '&setlang=' . e($code) . '">' . e($isocodelang[$code] ?? $code) . '</option>';
+            }
+          }
         }
-      }
-    ?>
-  </select>
-  <a title="Idle Timeout" style="<?= $didleto; ?>"><span style="width:70px;" class="pd-5 radius-3"><i class="fa fa-clock-o mr-1"></i>  <span class="mr-1" id="timer"></span></span></a>
-</div>
-</div>
+        ?>
+      </select>
+    </label>
+  </nav>
 
-<div id="sidenav" class="sidenav">
-<?php if (($id == "settings" && $session == "new") || $id == "settings" && $router == "new") {
-}else if ($id == "settings" || $id == "editor"|| $id == "uplogo" || $id == "connect"){
-?>  
-  <div class="menu text-center align-middle card-header" style="border-radius:0;"><h3 id="MikhmonSession"><?= e($session); ?></h3></div>
-  <a class="connect menu <?= $shome; ?>" id="<?= e($session); ?>&c=settings"><i class='fa fa-tachometer'></i> <?= $_dashboard ?></a>
-  <a  href="./admin.php?id=settings&session=<?= e($session); ?>" class="menu <?= $ssettings; ?>" title="Mikhmon Settings"><i class='fa fa-gear'></i> <?= $_session_settings ?></a>
-  <a href="./admin.php?id=uplogo&session=<?= e($session); ?>" class="menu <?= $suplogo; ?>"><i class="fa fa-upload "></i> <?= $_upload_logo ?></a>
-  <a href="./admin.php?id=editor&template=default&session=<?= e($session); ?>" class="menu <?= $seditor; ?>"><i class="fa fa-edit"></i> <?= $_template_editor ?></a>
-  <div class="menu spa"></div>
-<?php 
-} ?>  
-  <a href="./admin.php?id=sessions" class="menu <?= $ssesslist; ?>"><i class="fa fa-gear"></i> <?= $_admin_settings ?></a>
-  <a href="./admin.php?id=settings&router=new-<?= rand(1111,9999) ?>" class="menu <?= $snsettings ?>"><i class="fa fa-plus"></i> <?= $_add_router ?></a>
-  <a href="./admin.php?id=about" class="menu <?= $sabout; ?>"><i class="fa fa-info-circle"></i> <?= $_about ?></a>
+  <a class="nav-logout" href="./admin.php?id=logout"><i class="fa fa-sign-out"></i> <?= e($_logout ?? 'Logout'); ?></a>
+</aside>
 
-</div>
+<div id="navScrim" class="nav-scrim" hidden></div>
+<div id="notify"><div class="message"></div></div>
+<div id="temp"></div>
 
 <script>
 $(document).ready(function(){
   $(".connect").click(function(){
-    notify("<?= $_connecting ?>");
+    notify("<?= e($_connecting ?? ''); ?>");
     connect(this.id)
   });
   $(".stheme").change(function(){
-    notify("<?= $_loading_theme ?>");
+    notify("<?= e($_loading_theme ?? ''); ?>");
     stheme(this.value)
   });
   $(".slang").change(function(){
-    notify("<?= $_loading ?>");
+    notify("<?= e($_loading ?? ''); ?>");
     stheme(this.value)
   });
 });
 </script>
+
+<?php } else { ?>
+
+<header id="navbar" class="navbar">
+  <div class="navbar-left">
+    <button id="openNav" class="icon-btn nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidenav" aria-expanded="false"><i class="fa fa-bars"></i></button>
+    <a id="brand" class="brand" href="./?session=<?= e($session ?? ''); ?>">MIKHMON</a>
+    <span id="cpage" class="navbar-title"><?= e($mpage ?: 'MIKHMON'); ?></span>
+  </div>
+  <div class="navbar-right">
+    <label class="navbar-router" title="Switch router">
+      <i class="fa fa-server"></i>
+      <select class="connect ses" aria-label="Router session">
+        <option id="MikhmonSession" value="<?= e($session ?? ''); ?>"><?= e(($hotspotname ?? '') !== '' ? $hotspotname : ($session ?? '')); ?></option>
+        <?php
+        $configStore = $configStore ?? new ConfigStore();
+        foreach ($configStore->allSessionNames() as $sesnameOpt) {
+          if ($sesnameOpt === ($session ?? '')) { continue; }
+          echo '<option value="' . e($sesnameOpt) . '">' . e($sesnameOpt) . '</option>';
+        }
+        ?>
+      </select>
+    </label>
+    <span class="navbar-timer" title="Idle timeout" style="<?= $didleto; ?>"><i class="fa fa-clock-o"></i><span id="timer"></span></span>
+    <a id="logout" class="btn btn-ghost" href="./?hotspot=logout&session=<?= e($session ?? ''); ?>"><i class="fa fa-sign-out"></i><span class="btn-label"><?= e($_logout ?? 'Logout'); ?></span></a>
+  </div>
+</header>
+
+<aside id="sidenav" class="sidenav" aria-label="Navigation">
+  <div class="sidenav-head">
+    <a class="sidenav-brand" href="./?session=<?= e($session ?? ''); ?>"><img src="img/favicon.png" alt=""><span>MIKHMON</span></a>
+    <button type="button" class="icon-btn" id="navClose" aria-label="Close navigation"><i class="fa fa-times"></i></button>
+  </div>
+
+  <div class="nav-identity">
+    <span class="nav-identity-label">Hotspot</span>
+    <strong><?= e(($identity ?? '') !== '' ? $identity : (($hotspotname ?? '') !== '' ? $hotspotname : ($session ?? ''))); ?></strong>
+    <small><?= e($session ?? ''); ?></small>
+  </div>
+
+  <nav class="nav-group">
+    <a href="./?session=<?= e($session ?? ''); ?>" class="<?= $activeHome; ?>"><i class="fa fa-dashboard"></i> <?= e($_dashboard ?? ''); ?></a>
+  </nav>
+
+  <nav class="nav-group">
+    <div class="nav-label">Users</div>
+    <a href="./?hotspot=users&profile=all&session=<?= e($session ?? ''); ?>" class="<?= $activeUsers; ?>"><i class="fa fa-list"></i> <?= e($_user_list ?? ''); ?></a>
+    <a href="./?hotspot-user=add&session=<?= e($session ?? ''); ?>" class="<?= $activeAddUser; ?>"><i class="fa fa-user-plus"></i> <?= e($_add_user ?? ''); ?></a>
+    <a href="./?hotspot-user=generate&session=<?= e($session ?? ''); ?>" class="<?= $activeGenUser; ?>"><i class="fa fa-users"></i> <?= e($_generate ?? ''); ?></a>
+    <a href="./?hotspot=user-profiles&session=<?= e($session ?? ''); ?>" class="<?= $activeProfiles; ?>"><i class="fa fa-pie-chart"></i> <?= e($_user_profile ?? ''); ?></a>
+    <a href="./?user-profile=add&session=<?= e($session ?? ''); ?>" class="<?= $activeAddProfile; ?>"><i class="fa fa-plus-square"></i> <?= e($_add_user_profile ?? ''); ?></a>
+    <a href="./?hotspot=users-by-profile&session=<?= e($session ?? ''); ?>" class="<?= $activeVouchers; ?>"><i class="fa fa-ticket"></i> <?= e($_vouchers ?? ''); ?></a>
+    <a href="./?hotspot=quick-print&session=<?= e($session ?? ''); ?>" class="<?= $activeQuick; ?>"><i class="fa fa-print"></i> <?= e($_quick_print ?? ''); ?></a>
+  </nav>
+
+  <nav class="nav-group">
+    <div class="nav-label">Network</div>
+    <a href="./?hotspot=active&session=<?= e($session ?? ''); ?>" class="<?= $activeHotspotActive; ?>"><i class="fa fa-wifi"></i> <?= e($_hotspot_active ?? ''); ?></a>
+    <a href="./?hotspot=hosts&session=<?= e($session ?? ''); ?>" class="<?= $activeHosts; ?>"><i class="fa fa-laptop"></i> <?= e($_hosts ?? ''); ?></a>
+    <a href="./?hotspot=ipbinding&session=<?= e($session ?? ''); ?>" class="<?= $activeBindings; ?>"><i class="fa fa-address-book"></i> <?= e($_ip_bindings ?? ''); ?></a>
+    <a href="./?hotspot=cookies&session=<?= e($session ?? ''); ?>" class="<?= $activeCookies; ?>"><i class="fa fa-hourglass"></i> <?= e($_hotspot_cookies ?? ''); ?></a>
+    <a href="./?hotspot=dhcp-leases&session=<?= e($session ?? ''); ?>" class="<?= $activeLease; ?>"><i class="fa fa-sitemap"></i> <?= e($_dhcp_leases ?? ''); ?></a>
+    <a href="./?interface=traffic-monitor&session=<?= e($session ?? ''); ?>" class="<?= $activeTraffic; ?>"><i class="fa fa-area-chart"></i> <?= e($_traffic_monitor ?? ''); ?></a>
+  </nav>
+
+  <nav class="nav-group">
+    <div class="nav-label">Logs and reports</div>
+    <a href="./?hotspot=log&session=<?= e($session ?? ''); ?>" class="<?= $activeLog; ?>"><i class="fa fa-align-justify"></i> <?= e($_hotspot_log ?? ''); ?></a>
+    <a href="./?report=userlog&idbl=<?= strtolower(date("M")) . date("Y"); ?>&session=<?= e($session ?? ''); ?>" class="<?= $activeUserLog; ?>"><i class="fa fa-users"></i> <?= e($_user_log ?? ''); ?></a>
+    <a href="./?report=selling&idbl=<?= strtolower(date("M")) . date("Y"); ?>&session=<?= e($session ?? ''); ?>" class="<?= $activeSel; ?>"><i class="fa fa-money"></i> <?= e($_report ?? ''); ?></a>
+  </nav>
+
+  <nav class="nav-group">
+    <div class="nav-label">System</div>
+    <a href="./?system=scheduler&session=<?= e($session ?? ''); ?>" class="<?= $activeSch; ?>"><i class="fa fa-clock-o"></i> <?= e($_system_scheduler ?? ''); ?></a>
+    <a href="./admin.php?id=reboot&session=<?= e($session ?? ''); ?>"><i class="fa fa-power-off"></i> <?= e($_system_reboot ?? ''); ?></a>
+    <a href="./admin.php?id=shutdown&session=<?= e($session ?? ''); ?>"><i class="fa fa-power-off"></i> <?= e($_system_off ?? ''); ?></a>
+  </nav>
+
+  <nav class="nav-group">
+    <div class="nav-label">Settings</div>
+    <a href="./admin.php?id=settings&session=<?= e($session ?? ''); ?>"><i class="fa fa-gear"></i> <?= e($_session_settings ?? ''); ?></a>
+    <a href="./admin.php?id=sessions"><i class="fa fa-gear"></i> <?= e($_admin_settings ?? ''); ?></a>
+    <a href="./?hotspot=uplogo&session=<?= e($session ?? ''); ?>" class="<?= $activeUpload; ?>"><i class="fa fa-upload"></i> <?= e($_upload_logo ?? ''); ?></a>
+    <a href="./?hotspot=template-editor&template=default&session=<?= e($session ?? ''); ?>" class="<?= $activeEditor; ?>"><i class="fa fa-edit"></i> <?= e($_template_editor ?? ''); ?></a>
+    <a href="./?hotspot=about&session=<?= e($session ?? ''); ?>" class="<?= $activeAbout; ?>"><i class="fa fa-info-circle"></i> <?= e($_about ?? ''); ?></a>
+  </nav>
+
+  <nav class="nav-group nav-preferences">
+    <div class="nav-label">Appearance</div>
+    <label class="nav-field" for="themeSelect"><span>Theme</span>
+      <select id="themeSelect" class="stheme">
+        <option value=""><?= e($_theme ?? 'Theme'); ?></option>
+        <?php for ($i = 0; $i < count($mtheme); $i++) { ?>
+        <option value="<?= e($url ?? ''); ?>&set-theme=<?= e($mtheme[$i]); ?>"><?= e(ucfirst($mtheme[$i])); ?></option>
+        <?php } ?>
+      </select>
+    </label>
+    <label class="nav-field" for="langSelect"><span>Language</span>
+      <select id="langSelect" class="slang">
+        <option value=""><?= e($language ?? 'Language'); ?></option>
+        <?php
+        $fileList = glob('lang/*');
+        foreach ($fileList as $filename) {
+          if (is_file($filename)) {
+            $code = substr(explode("/", $filename)[1], 0, -4);
+            if ($code != "isocodelang") {
+              echo '<option value="' . e($url ?? '') . '&setlang=' . e($code) . '">' . e($isocodelang[$code] ?? $code) . '</option>';
+            }
+          }
+        }
+        ?>
+      </select>
+    </label>
+  </nav>
+
+  <a class="nav-logout" href="./?hotspot=logout&session=<?= e($session ?? ''); ?>"><i class="fa fa-sign-out"></i> <?= e($_logout ?? 'Logout'); ?></a>
+</aside>
+
+<div id="navScrim" class="nav-scrim" hidden></div>
 <div id="notify"><div class="message"></div></div>
 <div id="temp"></div>
-<?php 
-include('./info.php');
-} else { ?>
 
-<div id="navbar" class="navbar">
-  <div class="navbar-left">
-    <a id="brand" class="text-center" href="./?session=<?= e($session); ?>">MIKHMON</a>
-
-<a id="openNav" class="navbar-hover" href="javascript:void(0)"><i class="fa fa-bars"></i></a>
-<a id="closeNav" class="navbar-hover" href="javascript:void(0)"><i class="fa fa-bars"></i></a>
-<a id="cpage" class="navbar-left" href="javascript:void(0)"><?= $mpage; ?></a>
-</div>
- <div class="navbar-right">
-  <a id="logout" href="./?hotspot=logout&session=<?= e($session); ?>" ><i class="fa fa-sign-out mr-1"></i> <?= $_logout ?></a>
-  <select class="stheme ses text-right mr-t-10 pd-5">
-    <option> <?= $_theme ?></option>
-    <?php for ($i = 0; $i < count($mtheme); $i++) {
-      echo '<option value="'.$url.'&set-theme='.$mtheme[$i],'">'.ucfirst($mtheme[$i]),'</option>';
-    }
-    ?>
-  </select>
-  <select class="connect optfa ses text-right mr-t-10 pd-5">
-    <option id="MikhmonSession" value="<?= e($session); ?>"><?= e($hotspotname); ?></option>
-      <?php
-      foreach (file('./include/config.php') as $line) {
-        $sesname = explode("'", $line)[1];
-        if ($sesname == "" || $sesname== "mikhmon") {
-        } else {
-        if($sesname == $session){
-          echo '<option value="' . $sesname. '">'.$sesname. ' &#x2666;</option>';
-        }else{
-          echo '<option value="' . $sesname. '">'.$sesname. '</option>';
-        }
-        }
-      }
-      ?>
-    
-  </select>
-  <a title="Idle Timeout" style="<?= $didleto; ?>"><span style="width:70px;" class="pd-5 radius-3"><i class="fa fa-clock-o mr-1"></i>  <span class="mr-1" id="timer"></span></span></a>
-</div>
-</div>
-
-<div id="sidenav" class="sidenav">
-  <div class="menu text-center align-middle card-header" style="border-radius:0;"><h3><?= e($identity); ?></h3></div>
-  <a href="./?session=<?= e($session); ?>" class="menu <?= $shome; ?>"><i class="fa fa-dashboard"></i> <?= $_dashboard ?></a>
-  <!--hotspot-->
-  <div class="dropdown-btn <?= $susers . $suserprof . $sactive . $shosts . $sipbind . $scookies; ?>"><i class="fa fa-wifi"></i> Hotspot
-    <i class="fa fa-caret-down"></i>
-  </div>
-  <div class="dropdown-container <?= $umenu . $upmenu . $hamenu . $hmenu . $ibmenu . $cmenu; ?>">
-   <!--users--> 
-  <div class="dropdown-btn <?= $susers; ?>"><i class="fa fa-users"></i> <?= $_users ?>
-    <i class="fa fa-caret-down"></i>
-  </div>
-  <div class="dropdown-container <?= $umenu; ?>">
-    <a href="./?hotspot=users&profile=all&session=<?= e($session); ?>" class="<?= $susersl; ?>"> &nbsp;&nbsp;&nbsp;<i class="fa fa-list "></i> <?= $_user_list ?> </a>
-    <a href="./?hotspot-user=add&session=<?= e($session); ?>" class="<?= $sadduser; ?>"> &nbsp;&nbsp;&nbsp;<i class="fa fa-user-plus "></i> <?= $_add_user ?> </a>
-    <a href="./?hotspot-user=generate&session=<?= e($session); ?>" class="<?= $sgenuser; ?>"> &nbsp;&nbsp;&nbsp;<i class="fa fa-user-plus"></i> <?= $_generate ?> </a>        
-  </div>
-  <!--profile-->
-  <div class="dropdown-btn <?= $suserprof; ?>"><i class=" fa fa-pie-chart"></i>  <?= $_user_profile ?>
-    <i class="fa fa-caret-down"></i>
-  </div>
-  <div class="dropdown-container <?= $upmenu; ?>">
-    <a href="./?hotspot=user-profiles&session=<?= e($session); ?>" class=" <?= $suserprofiles; ?>"> &nbsp;&nbsp;&nbsp;<i class="fa fa-list "></i> <?= $_user_profile_list ?> </a>
-    <a href="./?user-profile=add&session=<?= e($session); ?>" class=" <?= $sadduserprof; ?>"> &nbsp;&nbsp;&nbsp;<i class="fa fa-plus-square "></i> <?= $_add_user_profile ?> </a>
-
-  </div>
-  <!--active-->
-  <a href="./?hotspot=active&session=<?= e($session); ?>" class="menu <?= $sactive; ?>"><i class=" fa fa-wifi"></i> <?= $_hotspot_active ?></a>
-  <!--hosts-->
-  <a href="./?hotspot=hosts&session=<?= e($session); ?>" class="menu <?= $shosts; ?>"><i class=" fa fa-laptop"></i> <?= $_hosts ?></a>
-  <!--ip bindings-->
-  <a href="./?hotspot=ipbinding&session=<?= e($session); ?>" class="menu <?= $sipbind; ?>"><i class=" fa fa-address-book"></i> <?= $_ip_bindings ?></a>
-  <!--cookies-->
-   <a href="./?hotspot=cookies&session=<?= e($session); ?>" class="menu <?= $scookies; ?>"><i class=" fa fa-hourglass"></i> <?= $_hotspot_cookies ?></a>
-  </div>
-  <!--quick print-->
-  <a href="./?hotspot=quick-print&session=<?= e($session); ?>" class="menu <?= $squick; ?>"> <i class="fa fa-print"></i> <?= $_quick_print ?> </a>
-  <!--vouchers-->
-  <a href="./?hotspot=users-by-profile&session=<?= e($session); ?>" class="menu <?= $susersbp; ?>"> <i class="fa fa-ticket"></i> <?= $_vouchers ?> </a>
-   <!--log-->
-  <div class="dropdown-btn <?= $log; ?>"><i class=" fa fa-align-justify"></i> <?= $_log ?>
-    <i class="fa fa-caret-down"></i>
-  </div>
-  <div class="dropdown-container <?= $lmenu; ?>">
-    <a href="./?hotspot=log&session=<?= e($session); ?>" class="<?= $slog; ?>"> <i class="fa fa-wifi "></i> <?= $_hotspot_log ?> </a>
-    <a href="./?report=userlog&idbl=<?= strtolower(date("M")) . date("Y"); ?>&session=<?= e($session); ?>" class=" <?= $sulog; ?>"> <i class="fa fa-users "></i> <?= $_user_log ?> </a>
-  </div>
-  <!--system-->
-  <div class="dropdown-btn <?= $sysmenu; ?>"><i class=" fa fa-gear"></i> <?= $_system ?>
-    <i class="fa fa-caret-down"></i> &nbsp;
-  </div>
-  <div class="dropdown-container <?= $schmenu; ?>">
-    <a href="./?system=scheduler&session=<?= e($session); ?>" class="<?= $ssch; ?>"> <i class="fa fa-clock-o "></i> <?= $_system_scheduler ?> </a>
-    <a href="./admin.php?id=reboot&session=<?= e($session); ?>" class=""> <i class="fa fa-power-off "></i> <?= $_system_reboot ?> </a>            
-    <a href="./admin.php?id=shutdown&session=<?= e($session); ?>" class=""> <i class="fa fa-power-off "></i> <?= $_system_off ?> </a> 
-  </div>
-  <!--dhcp leases-->
-  <a href="./?hotspot=dhcp-leases&session=<?= e($session); ?>" class="menu <?= $slease; ?>"><i class=" fa fa-sitemap"></i> <?= $_dhcp_leases ?></a>
-  <!--traffic monitor-->
-  <a href="./?interface=traffic-monitor&session=<?= e($session); ?>" class="menu <?= $strafficmonitor; ?>"><i class=" fa fa-area-chart"></i> <?= $_traffic_monitor ?></a>
-  <!--report-->
-  <a href="./?report=selling&idbl=<?= strtolower(date("M")) . date("Y"); ?>&session=<?= e($session); ?>" class="menu <?= $sselling; ?>"><i class="nav-icon fa fa-money"></i> <?= $_report ?></a>
-  <!--settings-->
-  <div class="dropdown-btn <?= $ssett; ?>"><i class=" fa fa-gear"></i> <?= $_settings ?> 
-    <i class="fa fa-caret-down"></i> &nbsp;
-  </div>
-  <div class="dropdown-container <?= $settmenu; ?>">
-  <a href="./admin.php?id=settings&session=<?= e($session); ?>" class="menu "> <i class="fa fa-gear "></i> <?= $_session_settings ?> </a>
-  <a href="./admin.php?id=sessions" class="menu "> <i class="fa fa-gear "></i> <?= $_admin_settings ?> </a>
-  <a href="./?hotspot=uplogo&session=<?= e($session); ?>" class="menu <?= $uplogo; ?>"> <i class="fa fa-upload "></i> <?= $_upload_logo ?> </a>
-  <a href="./?hotspot=template-editor&template=default&session=<?= e($session); ?>" class="menu <?= $teditor; ?>"> <i class="fa fa-edit "></i> <?= $_template_editor ?> </a>          
-  </div>
-  <!--about-->
-  <a href="./?hotspot=about&session=<?= e($session); ?>" class="menu <?= $sabout; ?>"><i class="fa fa-info-circle"></i> <?= $_about ?></a>
-
-</div>
 <script>
 $(document).ready(function(){
   $(".connect").change(function(){
-    notify("<?= $_connecting ?>");
+    notify("<?= e($_connecting ?? ''); ?>");
     connect(this.value)
   });
   $(".stheme").change(function(){
-    notify("<?= $_loading_theme ?>");
+    notify("<?= e($_loading_theme ?? ''); ?>");
+    stheme(this.value)
+  });
+  $(".slang").change(function(){
+    notify("<?= e($_loading ?? ''); ?>");
     stheme(this.value)
   });
 });
 </script>
-<div id="notify"><div class="message"></div></div>
-<div id="temp"></div>
-<?php 
-include('./include/info.php');
-} ?>
 
-<div id="main">  
+<?php } ?>
+
+<div id="main">
 <div id="loading" class="lds-dual-ring"></div>
-<?php if($hotspot == 'template-editor' || $id == 'editor'){
+<?php if (($hotspot ?? '') == 'template-editor' || ($id ?? '') == 'editor') {
 echo '<div class="main-container">';
-}else{
+} else {
   echo '<div class="main-container" style="display:none">';
 }
 ?>
-

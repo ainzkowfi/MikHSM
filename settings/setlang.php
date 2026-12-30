@@ -19,7 +19,7 @@
 // check url
 $url2 = explode("&setlang", $url)[0];
 
-$getlang = $_GET['setlang'];
+$getlang = $_GET['setlang'] ?? '';
 
 if (empty($getlang)) {
 

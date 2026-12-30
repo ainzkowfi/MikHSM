@@ -18,10 +18,11 @@
  */
 ob_start("ob_gzhandler");
 
-$session = $_GET['session'];
+$session = $_GET['session'] ?? '';
 require('../lib/routeros_api.class.php');
 include('../lib/formatbytesbites.php');
 include('../include/config.php');
+include('../include/readcfg.php');
 
 // theme  
 include('../include/theme.php');
@@ -37,28 +38,29 @@ $cekindo['indo'] = array('RP', 'Rp', 'rp', 'IDR', 'idr', 'RP.', 'Rp.', 'rp.', 'I
 
 $API = new RouterosAPI();
 $API->debug = false;
-if ($currency == in_array($currency, $cekindo['indo'])) {
+if (in_array($currency, $cekindo['indo'])) {
 	$title = array("Voucher Status", "User/Voucher Code", "Profile", "Uptime", "Data Usage", "Data Remaining", "Validity", "Start", "End", "not registered.", "expired.", "Date", "Check Status", " Day", " Hour", "Active", "Expired");
 } else {
 	$title = array("Voucher Status", "User/Voucher Code", "Profile", "Uptime", "Data Usage", "Data Remaining", "Validity", "Start", "End", "not registered.", "expired.", "Date", "Check Status", " Day", " Hour", "Active", "Expired");
 }
-if ($currency == in_array($currency, $cekindo['indo'])) {
+if (in_array($currency, $cekindo['indo'])) {
 	$s = "";
 } else {
 	$s = "s";
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="<?= e($theme); ?>">
 <head>
 <title><?= $title[0] . " " . $hotspotname; ?></title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta http-equiv="pragma" content="no-cache" />
-<meta name="viewport" content="width=device-width; initial-scale=1.0; maximum-scale=1.0;"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <!-- Font Awesome -->
 <link rel="stylesheet" type="text/css" href="../css/font-awesome/css/font-awesome.min.css" />
 <!-- Mikhmon UI -->
 <link rel="stylesheet" href="../css/mikhmon-ui.<?= $theme; ?>.min.css">
+<link rel="stylesheet" href="../css/mobile.css">
 <link rel="icon" href="../img/favicon.png" />
 <script>
 function goBack() {

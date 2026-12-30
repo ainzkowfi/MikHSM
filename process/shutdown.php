@@ -46,8 +46,10 @@ if (!isset($_SESSION["mikhmon"])) {
         <div>
           <h3><?= $_shutdown.' '. $session; ?>?</h3>
         </div>
-  	  <button class="btn bg-warning" type="submit" title="Yes" name="submit"><?= $_yes ?></button>
-      <a class="btn bg-primary" href="./?hotspot=dashboard&session=<?= e($session); ?>" title="No"> <?= $_no ?> </a>
+        <div class="action-bar" style="justify-content:center; margin-top:14px;">
+  	      <button class="btn bg-warning" type="submit" title="Yes" name="submit"><?= $_yes ?></button>
+          <a class="btn bg-secondary" href="./?hotspot=dashboard&session=<?= e($session); ?>" title="No"> <?= $_no ?> </a>
+        </div>
     </form>
   </div>
 </div>

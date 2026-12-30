@@ -107,7 +107,7 @@ include('../lang/'.$langid.'.php');
                       <span >
                         <div id="reloadLreport">
                         <?php 
-                          if ($currency == in_array($currency, $cekindo['indo'])) {
+                          if (in_array($currency, $cekindo['indo'])) {
                             $dincome = number_format((float)$tHr, 0, ",", ".");
                             $mincome = number_format((float)$tBl, 0, ",", ".");
                             $_SESSION[$session.'dincome'] = $dincome;

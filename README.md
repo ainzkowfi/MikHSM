@@ -40,7 +40,7 @@ cd <this-repo>
 docker compose up -d
 ```
 
-Open `http://localhost:8080`. Default admin login: `mikhmon` / `ice`.
+Open `http://localhost:8080`. Default admin login: `mikhmon` / `1234`.
 
 ## Manual setup
 

@@ -212,7 +212,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <div class="card-body">
 <form autocomplete="off" method="post" action="">
 <?= csrf_field(); ?>
-  <div>
+  <div class="action-bar form-actions-top">
     <a class="btn bg-warning" href="./?hotspot=user-profiles&session=<?= e($session); ?>"> <i class="fa fa-close"></i> <?= $_close?></a>
     <button type="submit" name="save" class="btn bg-primary" ><i class="fa fa-save"></i> <?= $_save ?></button>
   </div>

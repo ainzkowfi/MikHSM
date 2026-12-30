@@ -42,9 +42,10 @@ if (!isset($_SESSION["mikhmon"])) {
 <div class="col-12">
 <div class="card">
 <div class="card-header align-middle">
-    <h3><i class=" fa fa-pie-chart"></i> User Profile 
-    &nbsp; | &nbsp; <a href="./?user-profile=add&session=<?= e($session); ?>" title="Add User"><i class="fa fa-user-plus"></i> Add</a>
-	</h3>
+    <h3><i class="fa fa-pie-chart"></i> User Profile</h3>
+    <div class="action-bar">
+      <a class="btn btn-secondary btn-sm" href="./?user-profile=add&session=<?= e($session); ?>" title="Add User Profile"><i class="fa fa-user-plus"></i> Add</a>
+    </div>
 </div>
 <!-- /.card-header -->
 <div class="card-body">
@@ -131,7 +132,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
 	if ($price == "" || $price == "0") {
 		echo "";
 	} else {
-		if ($currency == in_array($currency, $cekindo['indo'])) {
+		if (in_array($currency, $cekindo['indo'])) {
 			echo number_format((float)$price, 0, ",", ".");
 		} else {
 			echo number_format((float)$price, 2);
@@ -146,7 +147,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
 	if ($price == "" || $price == "0") {
 		echo "";
 	} else {
-		if ($currency == in_array($currency, $cekindo['indo'])) {
+		if (in_array($currency, $cekindo['indo'])) {
 			echo number_format((float)$price, 0, ",", ".");
 		} else {
 			echo number_format((float)$price, 2);

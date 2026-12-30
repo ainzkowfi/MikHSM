@@ -19,10 +19,11 @@
 if (!isset($_SESSION["mikhmon"])) {
     header("Location:../admin.php?id=login");
   } else {
-$session = $_GET['session'];
-$ping = $_GET['ping'];
+$session = $_GET['session'] ?? '';
+$ping = $_GET['ping'] ?? '';
 if(isset($ping) && !empty($session)){
     include_once('../include/config.php');
+    include_once('../include/readcfg.php');
     $iphost = explode('!', $data[$session][1])[1];
     $host=explode(":",$iphost)[0];
     $port=explode(":",$iphost)[1];
@@ -32,7 +33,7 @@ if(isset($ping) && !empty($session)){
         $port = $port;
     }
 function ping($host,$port){
-	$fsock = fsockopen($host,$port,$errno,$errstr,5);
+	$fsock = @fsockopen($host,$port,$errno,$errstr,5);
 	if (! $fsock ){
 		return (
             '<div id="pingX" class="col-12">

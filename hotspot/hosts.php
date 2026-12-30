@@ -63,12 +63,13 @@ if (!isset($_SESSION["mikhmon"])) {
 	} elseif ($counthosts > 1) {
 		echo "$counthosts items ";
 	};
-	?>&nbsp;
-		 | <a class="text-info" title="All" href="./?hotspot=hosts&session=<?= e($session); ?>">&nbsp;&nbsp;All&nbsp;&nbsp;</a>
-		 | <a class="text-success" title="Authorized" href="./?hotspot=hosta&session=<?= e($session); ?>">&nbsp;&nbsp;A&nbsp;&nbsp;</a>
-		 | <a class="text-primary" title="Bypassed" href="./?hotspot=hostp&session=<?= e($session); ?>">&nbsp;&nbsp;P&nbsp;&nbsp;</a>
-		 | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer " title="Reload data"></i>
-    </h3>
+	?></h3>
+  <div class="action-bar">
+    <a class="btn btn-secondary btn-sm" title="All" href="./?hotspot=hosts&session=<?= e($session); ?>">All</a>
+    <a class="btn btn-secondary btn-sm" title="Authorized" href="./?hotspot=hosta&session=<?= e($session); ?>">A</a>
+    <a class="btn btn-secondary btn-sm" title="Bypassed" href="./?hotspot=hostp&session=<?= e($session); ?>">P</a>
+    <i onclick="location.reload();" class="fa fa-refresh pointer" title="Reload data"></i>
+  </div>
 </div>
 <!-- /.card-header -->
 <div class="card-body">	

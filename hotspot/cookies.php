@@ -42,7 +42,7 @@ if ($countcookies < 2) {
 };
 echo "</th>";
 ?>
-&nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="Reload data"></i>
+<i onclick="location.reload();" class="fa fa-refresh pointer" title="Reload data"></i>
     </h3>
 </div>
 <div class="card-body">	   

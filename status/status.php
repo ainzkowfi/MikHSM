@@ -16,10 +16,11 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-$session = $_GET['session'];
-$uname = $_GET['name'];
+$session = $_GET['session'] ?? '';
+$uname = $_GET['name'] ?? '';
 
 include_once('../include/config.php');
+include_once('../include/readcfg.php');
 $iphost=explode('!',$data[$session][1])[1]; 
 $userhost=explode('@|@',$data[$session][2])[1];
 $passwdhost=explode('#|#',$data[$session][3])[1]; 

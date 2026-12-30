@@ -61,7 +61,7 @@ $totalvrc =  explode("/",$_SESSION['totalresume'])[0];
 $totalincome = explode("/",$_SESSION['totalresume'])[1];
 
 
-if ($currency == in_array($currency, $cekindo['indo'])) {
+if (in_array($currency, $cekindo['indo'])) {
   $totalreport = "Total " . $totalvrc . "vcr : " . $currency . " " . number_format((float)$totalincome, 0, ",", ".");
 
 } else {

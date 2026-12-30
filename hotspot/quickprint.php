@@ -27,7 +27,8 @@ if (!isset($_SESSION["mikhmon"])) {
 <div class="col-12">
 <div class="card">
 <div class="card-header">
-	<h3><i class=" fa fa-print"></i> <?= $_quick_print ?> &nbsp;&nbsp; | &nbsp;&nbsp;<a class="pointer" onclick="location.href='./?hotspot=list-quick-print&session=<?= e($session) ?>';"  title="Quick Print List"><i class="fa fa-list"></i> List</a></h3>
+	<h3><i class="fa fa-print"></i> <?= $_quick_print ?></h3>
+  <div class="action-bar"><a class="btn btn-secondary btn-sm" onclick="location.href='./?hotspot=list-quick-print&session=<?= e($session) ?>';" href="javascript:void(0)" title="Quick Print List"><i class="fa fa-list"></i> List</a></div>
 </div>
 <div class="card-body">
 <div class="overflow" style="max-height: 80vh">	
@@ -55,7 +56,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
   $getprice = explode("_",$quickprintsource[12])[0];
   $getsprice = explode("_",$quickprintsource[12])[1];
   $userlock = $quickprintsource[13];
-  if ($currency == in_array($currency, $cekindo['indo'])) {
+  if (in_array($currency, $cekindo['indo'])) {
     $price = $currency . " " . number_format((float)$getprice, 0, ",", ".");
     $sprice = $currency . " " . number_format((float)$getsprice, 0, ",", ".");
 } else {
